@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  Day 1 practice: one flashcard (การ์ดคำศัพท์ 1 ใบ)
+
+  วิธีเปิด: ดับเบิลคลิกไฟล์นี้ใน File Explorer → เปิดใน browser
+  แก้ไฟล์ → Save → กด F5 ใน browser เพื่อดูผล
+
+  3 ภาษาในไฟล์เดียว:
+    HTML = โครงสร้าง (มีอะไรบนหน้า)
+    CSS  = หน้าตา (สี ขนาด ตำแหน่ง)
+    JS   = พฤติกรรม (คลิกแล้วเกิดอะไร)
+
+  งานของคุณ: ทำ TODO 1–4 ด้านล่าง
+-->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Day 1 – Flashcard</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 60px;
+      background: #f5f5f5;
+    }
+
+    .card {
+      width: 260px;
+      height: 200px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .hanzi {
+      font-size: 56px;
+    }
+
+    .pinyin {
+      font-size: 20px;
+      color: gray;
+      margin-top: 15px;
+    }
+
+    .meaning {
+      font-size: 20px;
+      color: gray;
+    }
+
+    /* "hidden" class ใช้ซ่อนคำตอบ */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>HSK 1 Flashcard</h1>
+
+  <div class="card" id="card">
+    <div class="hanzi" id="hanzi">你好</div>
+    <div class="answer hidden" id="answer">
+      <div class="pinyin" id="pinyin">nǐ hǎo</div>
+      <div class="meaning" id="meaning">hello</div>
+    </div>
+  </div>
+
+  <p>คลิกที่การ์ดเพื่อดูคำตอบ</p>
+
+  <div class="Btn" id="Btn">
+    <button id="nextBtn">Next</button>
+    <button id="prevBtn">Prev</button>
+  </div>
+
+  <script>
+    // ข้อมูลคำศัพท์ (array ของ object) — จะใช้ใน TODO 4
+    const words = [
+      { hanzi: "你好", pinyin: "nǐ hǎo", meaning: "hello / สวัสดี" },
+      { hanzi: "谢谢", pinyin: "xiè xie", meaning: "thank you / ขอบคุณ" },
+      { hanzi: "再见", pinyin: "zài jiàn", meaning: "goodbye / ลาก่อน" },
+    ];
+
+    // หา element จาก id
+    const card = document.getElementById("card");
+    const answer = document.getElementById("answer");
+
+    card.addEventListener("click", function () { answer.classList.toggle("hidden") });
+
+    const hanzi = document.getElementById("hanzi");
+    const pinyin = document.getElementById("pinyin");
+    const meaning = document.getElementById("meaning");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    let index = 0;
+
+    nextBtn.addEventListener("click", function () {
+      index += 1;
+
+      if (index === words.length) {
+        index = 0;
+      }
+
+      hanzi.textContent = words[index].hanzi;
+      pinyin.textContent = words[index].pinyin;
+      meaning.textContent = words[index].meaning;
+
+    });
+
+    prevBtn.addEventListener("click", function () {
+      index -= 1;
+
+      if (index === -1) {
+        index = words.length - 1;
+      }
+
+      hanzi.textContent = words[index].hanzi;
+      pinyin.textContent = words[index].pinyin;
+      meaning.textContent = words[index].meaning;
+
+    })
+
+  </script>
+</body>
+
+</html>
