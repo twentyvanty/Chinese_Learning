@@ -55,6 +55,10 @@
       color: gray;
     }
 
+    .know {
+      border: 3px solid green;
+    }
+
     /* "hidden" class ใช้ซ่อนคำตอบ */
     .hidden {
       display: none;
@@ -110,6 +114,11 @@
       hanzi.textContent = words[index].hanzi;
       pinyin.textContent = words[index].pinyin;
       meaning.textContent = words[index].meaning;
+      if (words[index].know === true) {
+        card.classList.add("know");
+      } else {
+        card.classList.remove("know");
+      }
     }
 
     function goNext() {
@@ -140,7 +149,6 @@
 
     knowBtn.addEventListener("click", function () {
                                                            
-      
       if (words[index].know === false) {
         words[index].know = true;
         knowCount += 1;
