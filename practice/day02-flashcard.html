@@ -73,19 +73,21 @@
     </div>
   </div>
 
+  <p id="knowText">Know: 0 / 3</p>
   <p>คลิกที่การ์ดเพื่อดูคำตอบ</p>
 
   <div class="Btn" id="Btn">
     <button id="nextBtn">Next</button>
+    <button id="knowBtn">I know it ✓</button>
     <button id="prevBtn">Prev</button>
   </div>
 
   <script>
-    
+
     const words = [
-      { hanzi: "你好", pinyin: "nǐ hǎo", meaning: "hello / สวัสดี" },
-      { hanzi: "谢谢", pinyin: "xiè xie", meaning: "thank you / ขอบคุณ" },
-      { hanzi: "再见", pinyin: "zài jiàn", meaning: "goodbye / ลาก่อน" },
+      { hanzi: "你好", pinyin: "nǐ hǎo", meaning: "hello / สวัสดี", know: false },
+      { hanzi: "谢谢", pinyin: "xiè xie", meaning: "thank you / ขอบคุณ", know: false },
+      { hanzi: "再见", pinyin: "zài jiàn", meaning: "goodbye / ลาก่อน", know: false },
     ];
 
     // หา element จาก id
@@ -99,7 +101,10 @@
     const meaning = document.getElementById("meaning");
     const nextBtn = document.getElementById("nextBtn");
     const prevBtn = document.getElementById("prevBtn");
+    const knowBtn = document.getElementById("knowBtn");
+    const knowText = document.getElementById("knowText");
     let index = 0;
+    let knowCount = 0;
 
     function showWord() {
       hanzi.textContent = words[index].hanzi;
@@ -107,23 +112,43 @@
       meaning.textContent = words[index].meaning;
     }
 
-    nextBtn.addEventListener("click", function () {
+    function goNext() {
       index += 1;
 
       if (index === words.length) {
         index = 0;
       }
       showWord();
-    });
+    }
 
-    prevBtn.addEventListener("click", function () {
+    function goPrev() {
       index -= 1;
 
       if (index === -1) {
         index = words.length - 1;
       }
       showWord();
+    }
+
+    nextBtn.addEventListener("click", function () {
+      goNext();
     });
+
+    prevBtn.addEventListener("click", function () {
+      goPrev();
+    });
+
+    knowBtn.addEventListener("click", function () {
+                                                           
+      
+      if (words[index].know === false) {
+        words[index].know = true;
+        knowCount += 1;
+        knowText.textContent = "Know: " + knowCount + " / " + words.length;  
+      } 
+      goNext(); 
+         
+    });                                                 
 
   </script>
 </body>
