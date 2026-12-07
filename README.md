@@ -8,7 +8,7 @@ A web app for self-learners to study Chinese vocabulary with **spaced-repetition
 and to track their own progress on a **personal dashboard**.
 
 ![Status](https://img.shields.io/badge/status-in%20development-orange?style=for-the-badge)
-![HSK](https://img.shields.io/badge/HSK-1--2-red?style=for-the-badge)
+![HSK](https://img.shields.io/badge/HSK-1--6-red?style=for-the-badge)
 ![MVP](https://img.shields.io/badge/MVP-Jan%202027-blue?style=for-the-badge)
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
@@ -38,7 +38,7 @@ People who study Chinese on their own often **forget new words within a few days
 | | Feature | Description |
 |:-:|---|---|
 | 🔐 | **Accounts** | Sign up and log in; every learner has their own progress |
-| 📚 | **HSK 1–2 vocabulary** | Characters, pinyin, and Thai/English meanings |
+| 📚 | **HSK 1–2 vocabulary** | Characters, pinyin, and Thai/English meanings, built to grow to all six HSK levels |
 | 🃏 | **Smart flashcards** | Spaced repetition shows each word just before you would forget it |
 | ✅ | **Quizzes** | Multiple-choice tests that save every answer |
 | 📊 | **Progress dashboard** | Words learned, accuracy, daily streak and activity chart |
@@ -47,6 +47,7 @@ People who study Chinese on their own often **forget new words within a few days
 
 | | Feature | Description |
 |:-:|---|---|
+| 🏯 | **HSK 3–6** | About 4,700 more words, added level by level, with a level filter |
 | 🤖 | **AI tutor** | Write a Chinese sentence and get corrections explained in Thai or English |
 | 📖 | **Graded stories** | Short Chinese stories with every word marked by its HSK level |
 | 💡 | **Review suggestions** | AI picks the words you should review next |
@@ -94,6 +95,7 @@ Then open `practice/day01-flashcard.html` in your browser. Click the card to sho
 - [ ] Vocabulary list and flashcards with spaced repetition
 - [ ] Quiz and result tracking
 - [ ] Progress dashboard
+- [ ] HSK 3–6 vocabulary
 - [ ] AI tutor
 - [ ] User acceptance testing
 - [ ] Deployment
