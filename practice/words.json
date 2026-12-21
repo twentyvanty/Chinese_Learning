@@ -1,0 +1,14 @@
+[
+  { "id": 1, "hanzi": "你好", "pinyin": "nǐ hǎo", "meaning_en": "hello", "meaning_th": "สวัสดี", "hsk_level": 1 },
+  { "id": 2, "hanzi": "谢谢", "pinyin": "xiè xie", "meaning_en": "thank you", "meaning_th": "ขอบคุณ", "hsk_level": 1 },
+  { "id": 3, "hanzi": "再见", "pinyin": "zài jiàn", "meaning_en": "goodbye", "meaning_th": "ลาก่อน", "hsk_level": 1 },
+  { "id": 4, "hanzi": "我", "pinyin": "wǒ", "meaning_en": "I, me", "meaning_th": "ฉัน", "hsk_level": 1 },
+  { "id": 5, "hanzi": "你", "pinyin": "nǐ", "meaning_en": "you", "meaning_th": "คุณ", "hsk_level": 1 },
+  { "id": 6, "hanzi": "是", "pinyin": "shì", "meaning_en": "to be (is, am, are)", "meaning_th": "เป็น, คือ", "hsk_level": 1 },
+  { "id": 7, "hanzi": "不", "pinyin": "bù", "meaning_en": "not, no", "meaning_th": "ไม่", "hsk_level": 1 },
+  { "id": 8, "hanzi": "吃", "pinyin": "chī", "meaning_en": "to eat", "meaning_th": "กิน", "hsk_level": 1 },
+  { "id": 9, "hanzi": "喝", "pinyin": "hē", "meaning_en": "to drink", "meaning_th": "ดื่ม", "hsk_level": 1 },
+  { "id": 10, "hanzi": "水", "pinyin": "shuǐ", "meaning_en": "water", "meaning_th": "น้ำ", "hsk_level": 1 },
+  { "id": 11, "hanzi": "学习", "pinyin": "xué xí", "meaning_en": "to study", "meaning_th": "เรียน", "hsk_level": 1 },
+  { "id": 12, "hanzi": "中国", "pinyin": "Zhōng guó", "meaning_en": "China", "meaning_th": "ประเทศจีน", "hsk_level": 1 }
+]
