@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+  Day 4 practice: load words from words.json (fetch + async/await)
+
+  วิธีเปิด: ⚠️ ดับเบิลคลิกไม่ได้แล้ว (fetch ใช้กับ file:// ไม่ได้)
+  ใน VS Code คลิกขวาที่ไฟล์นี้ → "Open with Live Server"
+  แก้ไฟล์ → Save → browser จะรีเฟรชเอง
+
+  3 ภาษาในไฟล์เดียว:
+    HTML = โครงสร้าง (มีอะไรบนหน้า)
+    CSS  = หน้าตา (สี ขนาด ตำแหน่ง)
+    JS   = พฤติกรรม (คลิกแล้วเกิดอะไร)
+-->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Day 4 – Flashcard</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 60px;
+      background: #f5f5f5;
+    }
+
+    .card {
+      width: 260px;
+      height: 200px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .hanzi {
+      font-size: 56px;
+    }
+
+    .pinyin {
+      font-size: 20px;
+      color: gray;
+      margin-top: 15px;
+    }
+
+    .meaning {
+      font-size: 20px;
+      color: gray;
+    }
+
+    .know {
+      border: 3px solid green;
+    }
+
+    /* "hidden" class ใช้ซ่อนคำตอบ */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>HSK 1 Flashcard</h1>
+
+  <div class="card" id="card">
+    <div class="hanzi" id="hanzi">你好</div>
+    <div class="answer hidden" id="answer">
+      <div class="pinyin" id="pinyin">nǐ hǎo</div>
+      <div class="meaning" id="meaning">hello</div>
+    </div>
+  </div>
+
+  <p id="knowText">Know: 0 / 3</p>
+  <p>คลิกที่การ์ดเพื่อดูคำตอบ</p>
+
+  <div class="Btn" id="Btn">
+    <button id="nextBtn">Next</button>
+    <button id="knowBtn">I know it ✓</button>
+    <button id="prevBtn">Prev</button>
+    <button id="shuffleBtn">🔀 Shuffle</button>
+  </div>
+
+  <h3>📋 Word list</h3>
+  <ul id="wordList"></ul>
+
+  <script>
+    // ===== 1. Data =====
+    let words = [];
+
+    // ===== 2. Elements (หา element จาก id) =====
+    const card = document.getElementById("card");
+    const answer = document.getElementById("answer");
+    const hanzi = document.getElementById("hanzi");
+    const pinyin = document.getElementById("pinyin");
+    const meaning = document.getElementById("meaning");
+    const knowText = document.getElementById("knowText");
+    const nextBtn = document.getElementById("nextBtn");
+    const knowBtn = document.getElementById("knowBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const wordList = document.getElementById("wordList");
+
+    // ===== 3. State (ค่าที่เปลี่ยนได้) =====
+    let index = 0;
+    let knowCount = 0;
+
+    // ===== 4. Functions =====
+
+    async function loadWords() {
+      const response = await fetch("words.json");
+      words = await response.json();
+      for (let i = 0; i < words.length; i++) {
+        words[i].know = false;
+      }
+      knowText.textContent = "Know: " + knowCount + " / " + words.length;
+      showWord();       // update the card
+      renderWordList(); // update the list
+    }
+
+    // Update the card with the current word
+    function showWord() {
+      hanzi.textContent = words[index].hanzi;
+      pinyin.textContent = words[index].pinyin;
+      meaning.textContent = words[index].meaning_en + "/" + words[index].meaning_th;
+
+      if (words[index].know === true) {
+        card.classList.add("know");
+      } else {
+        card.classList.remove("know");
+      }
+    }
+
+    // Clear the list, then draw every word again
+    function renderWordList() {
+      wordList.innerHTML = "";
+
+      for (let i = 0; i < words.length; i++) {
+        const li = document.createElement("li");
+        li.textContent = words[i].hanzi + " " + words[i].pinyin + " " + words[i].meaning_en + "/" + words[i].meaning_th;
+
+        if (words[i].know === true) {
+          li.textContent = "✓ " + li.textContent;
+        }
+
+        wordList.appendChild(li);
+      }
+    }
+
+    function goNext() {
+      index += 1;
+
+      if (index === words.length) {
+        index = 0;
+      }
+      showWord();
+    }
+
+    function goPrev() {
+      index -= 1;
+
+      if (index === -1) {
+        index = words.length - 1;
+      }
+      showWord();
+    }
+
+    // Fisher–Yates shuffle: start at the last slot and walk backwards
+    function shuffleWords() {
+      for (let i = words.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1)); // random slot from 0 to i
+
+        // swap words[i] and words[j] using a temp "cup"
+        const temp = words[i];
+        words[i] = words[j];
+        words[j] = temp;
+      }
+
+      index = 0;        // start from the first word of the new order
+      showWord();       // update the card
+      renderWordList(); // update the list
+    }
+
+    // ===== 5. Event listeners =====
+    card.addEventListener("click", function () {
+      answer.classList.toggle("hidden");
+    });
+
+    nextBtn.addEventListener("click", function () {
+      goNext();
+    });
+
+    prevBtn.addEventListener("click", function () {
+      goPrev();
+    });
+
+    knowBtn.addEventListener("click", function () {
+      if (words[index].know === false) {
+        words[index].know = true;
+        knowCount += 1;
+        knowText.textContent = "Know: " + knowCount + " / " + words.length;
+        renderWordList();
+      }
+      goNext();
+    });
+
+    shuffleBtn.addEventListener("click", function () {
+      shuffleWords();
+    });
+
+    // ===== 6. Start (runs once when the page opens) =====
+    loadWords();
+  </script>
+</body>
+
+</html>
