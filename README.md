@@ -67,30 +67,43 @@ People who study Chinese on their own often **forget new words within a few days
 
 ```
 Chinese_Learning/
-├── docs/        # Project documents (charter, requirements, diagrams, test plans)
-├── practice/    # Small HTML/CSS/JS exercises built while learning
+├── docs/                 # Project documents (charter, requirements, diagrams, test plans)
+├── practice/             # Plain HTML/CSS/JS prototypes built while learning
+├── src/
+│   ├── app/              # Pages (Next.js App Router)
+│   ├── components/       # Reusable UI components (e.g. Flashcard)
+│   ├── data/             # Seed vocabulary (JSON)
+│   └── types/            # TypeScript types
 └── README.md
 ```
 
-> The Next.js app (`src/`), database migrations (`supabase/`) and vocabulary data (`data/`) will be added as development continues.
+> Database migrations (`supabase/`) will be added in the next milestone.
 
 ## 🚀 Getting Started
 
-The full web app is not set up yet. You can already try the flashcard prototype:
+Requires [Node.js](https://nodejs.org/) 20.9 or later.
 
 ```bash
 git clone https://github.com/twentyvanty/Chinese_Learning.git
 cd Chinese_Learning
+npm install
+npm run dev
 ```
 
-Then open `practice/day01-flashcard.html` in your browser. Click the card to show the answer, and use **Next** / **Prev** to change words.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run lint` | Check the code with ESLint |
 
 ## 🗺 Roadmap
 
 - [x] Project charter
 - [x] Flashcard prototype (HTML/CSS/JavaScript)
 - [ ] Requirements and user stories
-- [ ] Next.js project setup
+- [x] Next.js project setup
 - [ ] Database design and authentication
 - [ ] Vocabulary list and flashcards with spaced repetition
 - [ ] Quiz and result tracking
