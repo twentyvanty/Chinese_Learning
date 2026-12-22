@@ -21,12 +21,10 @@ export default function Flashcard({ words: initialWords }: FlashcardProps) {
 
   // ===== Functions =====
 
-  // ✅ Example (done): Day 1 card.addEventListener + classList.toggle("hidden")
   function toggleAnswer() {
     setShowAnswer(!showAnswer);
   }
 
-  // TODO 1: Day 1 goNext. Use setIndex(...) instead of index += 1.
   function goNext() {
     let next = index + 1
     if (next === words.length) {
@@ -35,7 +33,6 @@ export default function Flashcard({ words: initialWords }: FlashcardProps) {
     setIndex(next)
   }
 
-  // TODO 2: Day 1 goPrev.
   function goPrev() {
     let prev = index - 1
     if (prev === -1) {
@@ -44,15 +41,12 @@ export default function Flashcard({ words: initialWords }: FlashcardProps) {
     setIndex(prev)
   }
 
-  // TODO 3: Day 2 "I know it". Save the word's id (not its index!), then go to the next word.
-  function markKnown() {
     if (!knownIds.includes(word.id)) {
       setKnownIds([...knownIds, word.id])
     }
     goNext()
   }
 
-  // TODO 4: Day 3 shuffle. Shuffle a copy of words, then setWords(copy) and setIndex(0).
   function shuffleWords() {
     const copy = [...words];
       for (let i = words.length - 1; i > 0; i--) {
